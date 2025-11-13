@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ms_employee {
+  id         String            @id
+  fullname   String?
+  nip        String            @unique
+  status     EmployeeStatus    @default(ACTIVE)
+  status_asn EmployeeStatusASN @default(PNS)
+  created_at DateTime          @default(now())
+  updated_at DateTime
+  created_by String?
+  updated_by String?
+  sys_user   sys_user?
+
+  @@index([status_asn])
+  @@index([status])
+}
+
+model sys_menu {
+  id             String           @id
+  name           String
+  url            String?
+  component_path String?
+  menu_type      Int?
+  menu_sort      Int?
+  description    String?
+  parent_id      String?
+  menu_icon      String?
+  menu_active    String?
+  menu_hover     String?
+  menu_color     String?
+  status         StatusData       @default(ACTIVE)
+  created_by     String?
+  updated_by     String?
+  updated_at     DateTime
+  created_at     DateTime         @default(now())
+  sys_menu       sys_menu?        @relation("sys_menuTosys_menu", fields: [parent_id], references: [id])
+  other_sys_menu sys_menu[]       @relation("sys_menuTosys_menu")
+  sys_permission sys_permission[]
+
+  @@index([parent_id])
+  @@index([status])
+  @@index([url])
+}
+
+model sys_permission {
+  id           String     @id
+  role_id      String
+  menu_id      String
+  can_read     StatusData @default(ACTIVE)
+  can_create   StatusData @default(ACTIVE)
+  can_update   StatusData @default(ACTIVE)
+  can_delete   StatusData @default(ACTIVE)
+  can_approve  StatusData @default(ACTIVE)
+  can_print    StatusData @default(ACTIVE)
+  resource_key String?
+  sys_menu     sys_menu   @relation(fields: [menu_id], references: [id])
+  sys_role     sys_role   @relation(fields: [role_id], references: [id])
+
+  @@unique([role_id, menu_id])
+  @@index([menu_id])
+  @@index([role_id])
+}
+
+model sys_role {
+  id             String           @id
+  name           String           @unique
+  status         StatusData       @default(ACTIVE)
+  created_by     String?
+  updated_by     String?
+  updated_at     DateTime
+  created_at     DateTime         @default(now())
+  sys_permission sys_permission[]
+  user_role      user_role[]
+
+  @@index([status])
+}
+
+model sys_user {
+  id          String      @id
+  username    String      @unique
+  password    String
+  ip_address  String?
+  is_online   Boolean     @default(false)
+  last_online DateTime    @default(now())
+  status      StatusData  @default(ACTIVE)
+  ms_employee ms_employee @relation(fields: [username], references: [nip])
+  user_role   user_role[]
+
+  @@index([is_online])
+  @@index([status])
+  @@index([username])
+}
+
+model user_role {
+  id         String   @id
+  user_id    String
+  role_id    String
+  created_at DateTime @default(now())
+  updated_at DateTime
+  sys_role   sys_role @relation(fields: [role_id], references: [id])
+  sys_user   sys_user @relation(fields: [user_id], references: [id])
+
+  @@unique([user_id, role_id])
+  @@index([role_id])
+  @@index([user_id])
+}
+
+enum EmployeeStatus {
+  INACTIVE @map("0")
+  ACTIVE   @map("1")
+  VERIFIED @map("2")
+}
+
+enum EmployeeStatusASN {
+  PNS     @map("1")
+  PPPK    @map("2")
+  PPPK_PW @map("3")
+}
+
+enum StatusData {
+  ACTIVE   @map("1")
+  INACTIVE @map("0")
+}

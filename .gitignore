@@ -26,7 +26,13 @@ coverage
 out/
 build
 dist
+*.tsbuildinfo
 
+# Prisma
+**/dev.db
+**/*.tsbuildinfo
+**/node_modules/.prisma
+packages/prisma/src/generated/
 
 # Debug
 npm-debug.log*
@@ -36,3 +42,4 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+.vscode

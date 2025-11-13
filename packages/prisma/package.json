@@ -1,0 +1,21 @@
+{
+  "name": "@repo/prisma",
+  "version": "0.0.1",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "generate": "prisma generate",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:reset": "prisma migrate reset",
+    "studio": "prisma studio"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@prisma/client": "^6.19.0",
+    "@repo/typescript-config": "workspace:*",
+    "dotenv": "^17.2.3",
+    "prisma": "^6.19.0"
+  }
+}
