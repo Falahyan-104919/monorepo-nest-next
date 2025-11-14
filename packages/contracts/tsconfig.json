@@ -5,7 +5,14 @@
     "outDir": "dist",
     "declaration": true,
     "incremental": true,
-    "composite": true
+    "composite": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
+    "baseUrl": "./src",
+    "paths": {
+      "@common/": ["common/*"]
+    }
   },
   "include": ["src"]
 }

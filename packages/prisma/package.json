@@ -5,7 +5,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && pnpm run copy:generated",
+    "copy:generated": "node ./scripts/copy-generated.mjs",
     "generate": "prisma generate",
     "migrate:dev": "prisma migrate dev",
     "migrate:reset": "prisma migrate reset",
